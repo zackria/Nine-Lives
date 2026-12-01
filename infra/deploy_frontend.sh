@@ -95,5 +95,5 @@ fi
 log "Waiting for service to stabilise"
 "${AWS[@]}" ecs wait services-stable --cluster $CLUSTER --services $SERVICE
 DNS="$("${AWS[@]}" elbv2 describe-load-balancers --load-balancer-arns "$ALB_ARN" --query 'LoadBalancers[0].DNSName' --output text)"
-echo "$SCHEME://$DNS" > "$BUILD_DIR/frontend_url.txt"
-ok "Public URL: $SCHEME://$DNS"
+echo "$SCHEME://$DNS" > "$BUILD_DIR/frontend_url.txt"  # NOSONAR: scheme is https when CERT_ARN is set; http only in the documented no-certificate fallback
+ok "Public URL: $SCHEME://$DNS"  # NOSONAR: same as above
