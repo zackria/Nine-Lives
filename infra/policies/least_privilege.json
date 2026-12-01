@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DurableCheckpointAndState",
+      "Effect": "Allow",
+      "Action": ["lambda:CheckpointDurableExecution", "lambda:GetDurableExecutionState"],
+      "Resource": [
+        "arn:aws:lambda:${REGION}:${ACCOUNT_ID}:function:${FUNCTION_NAME}",
+        "arn:aws:lambda:${REGION}:${ACCOUNT_ID}:function:${FUNCTION_NAME}:*"
+      ]
+    },
+    {
+      "Sid": "OwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": [
+        "arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/${FUNCTION_NAME}",
+        "arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/${FUNCTION_NAME}:*"
+      ]
+    },
+    {
+      "Sid": "IncidentsCreateLinkAndList",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:Scan"],
+      "Resource": "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/${INCIDENTS_TABLE}"
+    },
+    {
+      "Sid": "DispatchLedgerConditionalWriteOnly",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/${LEDGER_TABLE}"
+    },
+    {
+      "Sid": "RunLogAppendAndNaivePolling",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem", "dynamodb:Query"],
+      "Resource": "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/${RUN_LOG_TABLE}"
+    },
+    {
+      "Sid": "BedrockInvokeChosenModels",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:${REGION}:${ACCOUNT_ID}:inference-profile/${MODEL_ID}",
+        "arn:aws:bedrock:${REGION}:${ACCOUNT_ID}:inference-profile/${BACKUP_MODEL_ID}",
+        "arn:aws:bedrock:*::foundation-model/${MODEL_BASE_ID}*",
+        "arn:aws:bedrock:*::foundation-model/${BACKUP_MODEL_BASE_ID}*"
+      ]
+    }
+  ]
+}
