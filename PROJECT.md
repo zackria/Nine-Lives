@@ -121,11 +121,11 @@ hackathon prototype, not a deployed dispatch system.
 ## Endpoint or live demo
 
 ```text
-<VIDEO_URL>
+https://github.com/zackria/Nine-Lives/blob/main/docs/video/nine-lives-rescue-90s.mp4
 ```
 
-Paste the link to the recorded demo video (under 2 minutes), uploaded to YouTube as **Unlisted**.
-Record it from the control room with Streamlit's **⋮ → Record a screencast**, following [DEMO.md](DEMO.md).
+Demo video (90 seconds), stored in the repository at `docs/video/nine-lives-rescue-90s.mp4`.
+It was recorded from the control room with Streamlit's **⋮ → Record a screencast**, following [DEMO.md](DEMO.md).
 
 We do not publish the control room itself: anyone with the link could start runs (each one calls
 Bedrock) and approve or reject dispatches.
@@ -143,7 +143,7 @@ Leave blank. It is not required for Agent Dash; the repository and the demo vide
 - [ ] Replace `<REPO_URL>` with the public repository link, and open it in a private window to check it.
 - [ ] Add 2 to 3 screenshots with the editor's image button (see `docs/screenshots/README.md`):
       the naive versus Nine Lives ledger, the report, and the approval banner.
-- [ ] Record the demo video (under 2 minutes), upload it to YouTube as Unlisted, and replace `<VIDEO_URL>`.
+- [x] Record the demo video (under 2 minutes) and link it in place of `<VIDEO_URL>`.
       Open the link in a private window to check that it plays.
 - [ ] Check that no screenshot shows an AWS account ID, an ARN or a callback ID.
 - [ ] Submit before the 4:46 PM PST close.

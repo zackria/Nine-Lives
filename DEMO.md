@@ -93,6 +93,10 @@ Proof that the approval wait used no compute (AC-5), from Lambda's own records:
 
 ## 4. Record the backup video
 
+A recorded 90-second run is in the repository: [watch it on GitHub](https://github.com/zackria/Nine-Lives/blob/main/docs/video/nine-lives-rescue-90s.mp4).
+
+To record a new one:
+
 In the control room, open the **⋮** menu (top right), choose **Record a screencast**, run steps 1 to
 8, then stop the recording. Keep it under 2 minutes.
 
