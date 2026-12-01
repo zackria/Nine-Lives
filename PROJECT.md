@@ -112,6 +112,8 @@ call may run, and our `exactly_once` wrapper makes sure it runs once.
 
 Code, architecture and a step-by-step demo: <REPO_URL>
 
+Live control room: [http://nine-lives-ui-600928842.us-east-1.elb.amazonaws.com/](http://nine-lives-ui-600928842.us-east-1.elb.amazonaws.com/)
+
 All data is synthetic: the fictional town of Calder Bay, with no real people or posts. This is a
 hackathon prototype, not a deployed dispatch system.
 ```
@@ -121,14 +123,14 @@ hackathon prototype, not a deployed dispatch system.
 ## Endpoint or live demo
 
 ```text
-https://github.com/user-attachments/assets/cf043f4a-ed5c-4df7-b1db-1807b3e91f29
+http://nine-lives-ui-600928842.us-east-1.elb.amazonaws.com/
 ```
 
-Demo video (90 seconds), hosted on GitHub (a copy is stored in the repository at `docs/video/nine-lives-rescue-90s.mp4`).
-It was recorded from the control room with Streamlit's **⋮ → Record a screencast**, following [DEMO.md](DEMO.md).
+Live control room hosted on AWS (Streamlit, us-east-1).
 
-We do not publish the control room itself: anyone with the link could start runs (each one calls
-Bedrock) and approve or reject dispatches.
+Demo video (90 seconds): https://github.com/user-attachments/assets/cf043f4a-ed5c-4df7-b1db-1807b3e91f29  
+A copy is stored in the repository at `docs/video/nine-lives-rescue-90s.mp4`.
+It was recorded from the control room with Streamlit's **⋮ → Record a screencast**, following [DEMO.md](DEMO.md).
 
 ---
 
