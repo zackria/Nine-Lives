@@ -1,13 +1,16 @@
 FROM --platform=linux/amd64 python:3.13-slim
 WORKDIR /app
-RUN pip install --no-cache-dir streamlit==1.67.0 pandas==3.1.1 pydeck==0.9.3 \
-    strands-agents==1.68.0 aws-durable-execution-sdk-python==3.1.0 boto3==1.44.14
+RUN pip install --no-cache-dir --only-binary :all: \
+    aws-durable-execution-sdk-python==3.1.0 boto3==1.44.14 pandas==3.1.1 pydeck==0.9.3 \
+    strands-agents==1.68.0 streamlit==1.67.0
 COPY .streamlit .streamlit
 COPY src src
 COPY cli cli
 COPY data data
 COPY ui ui
 COPY infra/config.env infra/config.env
+RUN useradd --system --uid 10001 --no-create-home appuser
+USER appuser
 ENV NINE_LIVES_TARGET=aws PYTHONUNBUFFERED=1
 EXPOSE 8501
 CMD ["streamlit", "run", "ui/app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]

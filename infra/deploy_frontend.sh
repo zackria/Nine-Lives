@@ -15,8 +15,9 @@ docker build --platform linux/amd64 -f "$INFRA_DIR/Dockerfile.ui" -t "$IMAGE" "$
 docker push "$IMAGE" >/dev/null
 
 mkrole() { # name
-  "${AWS[@]}" iam get-role --role-name "$1" >/dev/null 2>&1 || {
-    "${AWS[@]}" iam create-role --role-name "$1" --tags Key=project,Value=nine-lives \
+  local name="$1"
+  "${AWS[@]}" iam get-role --role-name "$name" >/dev/null 2>&1 || {
+    "${AWS[@]}" iam create-role --role-name "$name" --tags Key=project,Value=nine-lives \
       --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ecs-tasks.amazonaws.com"},"Action":"sts:AssumeRole"}]}' >/dev/null
     NEWROLE=1; }
 }
@@ -35,13 +36,17 @@ VPC="$("${AWS[@]}" ec2 describe-vpcs --filters Name=isDefault,Values=true --quer
 SUBNETS="$("${AWS[@]}" ec2 describe-subnets --filters Name=vpc-id,Values=$VPC Name=default-for-az,Values=true --query 'Subnets[].SubnetId' --output text)"
 SUBNET_LIST="${SUBNETS// /,}"; SUBNET_LIST="${SUBNET_LIST//$'\t'/,}"
 sg() { # name desc
-  local id; id="$("${AWS[@]}" ec2 describe-security-groups --filters Name=group-name,Values=$1 Name=vpc-id,Values=$VPC --query 'SecurityGroups[0].GroupId' --output text)"
-  [[ "$id" == None ]] && id="$("${AWS[@]}" ec2 create-security-group --group-name $1 --description "$2" --vpc-id $VPC --query GroupId --output text)"
+  local name="$1" desc="$2" id
+  id="$("${AWS[@]}" ec2 describe-security-groups --filters Name=group-name,Values="$name" Name=vpc-id,Values=$VPC --query 'SecurityGroups[0].GroupId' --output text)"
+  [[ "$id" == None ]] && id="$("${AWS[@]}" ec2 create-security-group --group-name "$name" --description "$desc" --vpc-id $VPC --query GroupId --output text)"
   echo "$id"; }
 ALB_SG="$(sg nine-lives-ui-alb 'Nine Lives UI ALB')"; TASK_SG="$(sg nine-lives-ui-task 'Nine Lives UI task')"
 "${AWS[@]}" ec2 authorize-security-group-ingress --group-id $ALB_SG --protocol tcp --port 80 --cidr 0.0.0.0/0 >/dev/null 2>&1 || true
 "${AWS[@]}" ec2 authorize-security-group-ingress --group-id $TASK_SG --protocol tcp --port 8501 --source-group $ALB_SG >/dev/null 2>&1 || true
 
+# Optional TLS: export CERT_ARN=<ACM certificate arn> to serve HTTPS on 443 and redirect 80 -> 443.
+# Without a certificate (needs a domain you own) the ALB serves plain HTTP; the app handles no secrets.
+SCHEME=https; [[ -z "${CERT_ARN:-}" ]] && SCHEME=http
 log "Load balancer"
 ALB_ARN="$("${AWS[@]}" elbv2 describe-load-balancers --names $SERVICE --query 'LoadBalancers[0].LoadBalancerArn' --output text 2>/dev/null || true)"
 if [[ -z "$ALB_ARN" || "$ALB_ARN" == None ]]; then
@@ -53,8 +58,16 @@ TG_ARN="$("${AWS[@]}" elbv2 describe-target-groups --names $SERVICE --query 'Tar
 if [[ -z "$TG_ARN" || "$TG_ARN" == None ]]; then
   TG_ARN="$("${AWS[@]}" elbv2 create-target-group --name $SERVICE --protocol HTTP --port 8501 --vpc-id $VPC --target-type ip \
     --health-check-path /_stcore/health --query 'TargetGroups[0].TargetGroupArn' --output text)"
-  "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTP --port 80 \
-    --default-actions Type=forward,TargetGroupArn="$TG_ARN" >/dev/null
+  if [[ -n "${CERT_ARN:-}" ]]; then
+    "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTPS --port 443 --certificates CertificateArn="$CERT_ARN" \
+      --default-actions Type=forward,TargetGroupArn="$TG_ARN" >/dev/null
+    "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTP --port 80 \
+      --default-actions 'Type=redirect,RedirectConfig={Protocol=HTTPS,Port=443,StatusCode=HTTP_301}' >/dev/null
+    "${AWS[@]}" ec2 authorize-security-group-ingress --group-id "$ALB_SG" --protocol tcp --port 443 --cidr 0.0.0.0/0 >/dev/null 2>&1 || true
+  else
+    "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTP --port 80 \
+      --default-actions Type=forward,TargetGroupArn="$TG_ARN" >/dev/null
+  fi
 fi
 
 log "ECS cluster, task definition, service"
@@ -79,5 +92,5 @@ fi
 log "Waiting for service to stabilise"
 "${AWS[@]}" ecs wait services-stable --cluster $CLUSTER --services $SERVICE
 DNS="$("${AWS[@]}" elbv2 describe-load-balancers --load-balancer-arns "$ALB_ARN" --query 'LoadBalancers[0].DNSName' --output text)"
-echo "http://$DNS" > "$BUILD_DIR/frontend_url.txt"
-ok "Public URL: http://$DNS"
+echo "$SCHEME://$DNS" > "$BUILD_DIR/frontend_url.txt"
+ok "Public URL: $SCHEME://$DNS"
