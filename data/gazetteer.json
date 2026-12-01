@@ -1,0 +1,31 @@
+{
+  "_note": "Synthetic gazetteer for the fictional town of Calder Bay. No real addresses.",
+  "places": [
+    {"place_id": "P01", "name": "1420 Bayou Lane", "lat": 29.76010, "lon": -95.37010,
+     "aliases": ["1420 bayou lane", "1420 bayou ln", "1420 calle bayou", "so 1420 duong bayou", "1420 duong bayou"]},
+    {"place_id": "P02", "name": "1428 Bayou Lane", "lat": 29.76030, "lon": -95.36990,
+     "aliases": ["1428 bayou lane", "1428 bayou ln", "1428 calle bayou", "1428 duong bayou"]},
+    {"place_id": "P03", "name": "88 Magnolia Court", "lat": 29.76420, "lon": -95.36120,
+     "aliases": ["88 magnolia court", "88 magnolia ct", "88 cerrada magnolia", "so 88 hem magnolia", "88 hem magnolia"]},
+    {"place_id": "P04", "name": "310 Cypress Road", "lat": 29.75210, "lon": -95.38150,
+     "aliases": ["310 cypress road", "310 cypress rd", "310 camino cypress"]},
+    {"place_id": "P05", "name": "Pine Hollow Apartments Building C", "lat": 29.77080, "lon": -95.35540,
+     "aliases": ["pine hollow apartments building c", "pine hollow apts bldg c", "edificio c de pine hollow",
+                 "edificio c pine hollow", "chung cu pine hollow toa c"]},
+    {"place_id": "P06", "name": "52 Heron Street", "lat": 29.74890, "lon": -95.36330,
+     "aliases": ["52 heron street", "52 heron st", "52 calle heron", "so 52 duong heron", "52 duong heron"]},
+    {"place_id": "P07", "name": "Westfield Elementary School", "lat": 29.77510, "lon": -95.37620,
+     "aliases": ["westfield elementary school", "westfield elementary", "escuela westfield", "truong westfield"]},
+    {"place_id": "P08", "name": "905 Marsh Avenue", "lat": 29.74320, "lon": -95.35180,
+     "aliases": ["905 marsh avenue", "905 marsh ave", "905 avenida marsh"]},
+    {"place_id": "P09", "name": "17 Willow Bend", "lat": 29.78040, "lon": -95.36410,
+     "aliases": ["17 willow bend", "17 curva willow"]},
+    {"place_id": "P10", "name": "Calder Bay Senior Living", "lat": 29.75570, "lon": -95.34820,
+     "aliases": ["calder bay senior living", "calder bay senior home", "residencia calder bay",
+                 "vien duong lao calder bay"]},
+    {"place_id": "P11", "name": "2200 Old Mill Road", "lat": 29.76930, "lon": -95.39060,
+     "aliases": ["2200 old mill road", "2200 old mill rd", "2200 camino old mill", "2200 duong old mill"]},
+    {"place_id": "P12", "name": "64 Egret Lane", "lat": 29.74610, "lon": -95.37480,
+     "aliases": ["64 egret lane", "64 egret ln", "64 calle egret"]}
+  ]
+}

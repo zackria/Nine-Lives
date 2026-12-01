@@ -1,0 +1,19 @@
+{
+  "_note": "Hidden ground truth for scoring only. Never passed to the agent. 'spam' = not a rescue request; 'unlocatable' = a real request that must go to human review.",
+  "labels": {
+    "M01": "I01", "M02": "I01", "M03": "I01", "M04": "I01",
+    "M05": "I02", "M06": "I02",
+    "M07": "I03", "M08": "I03", "M09": "I03",
+    "M10": "I04", "M11": "I04",
+    "M12": "I05", "M13": "I05",
+    "M14": "I06", "M15": "I06",
+    "M16": "I07", "M17": "I07",
+    "M18": "I08",
+    "M19": "I09",
+    "M20": "I10",
+    "M21": "I11",
+    "M22": "I12",
+    "M23": "unlocatable", "M24": "unlocatable", "M25": "unlocatable",
+    "M26": "spam", "M27": "spam", "M28": "spam", "M29": "spam", "M30": "spam"
+  }
+}

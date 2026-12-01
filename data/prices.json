@@ -1,0 +1,21 @@
+{
+  "source": "first-party list prices, Nov 2026; Bedrock may differ",
+  "models": {
+    "us.anthropic.claude-haiku-5-5": {
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5
+    },
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "input_per_mtok": 1.0,
+      "output_per_mtok": 5.0
+    },
+    "scripted": {
+      "input_per_mtok": 0.0,
+      "output_per_mtok": 0.0
+    },
+    "us.anthropic.claude-sonnet-4-6": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0
+    }
+  }
+}

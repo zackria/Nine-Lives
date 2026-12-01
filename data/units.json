@@ -1,0 +1,11 @@
+{
+  "_note": "Synthetic rescue units in the fictional town of Calder Bay.",
+  "units": [
+    {"unit_id": "BOAT-1", "name": "Fire Station 3 boat", "lat": 29.76200, "lon": -95.37400, "capacity": 3},
+    {"unit_id": "BOAT-2", "name": "Fire Station 7 boat", "lat": 29.77300, "lon": -95.35900, "capacity": 3},
+    {"unit_id": "BOAT-3", "name": "Sheriff marine unit", "lat": 29.74700, "lon": -95.36800, "capacity": 3},
+    {"unit_id": "BOAT-4", "name": "Volunteer boat team A", "lat": 29.75500, "lon": -95.35000, "capacity": 2},
+    {"unit_id": "BOAT-5", "name": "Volunteer boat team B", "lat": 29.77800, "lon": -95.38500, "capacity": 2},
+    {"unit_id": "TRUCK-1", "name": "High-water rescue truck", "lat": 29.75000, "lon": -95.38000, "capacity": 2}
+  ]
+}
