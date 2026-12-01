@@ -1,0 +1,14 @@
+# Nine Lives control room: AWS-console dark palette (squid ink + orange accent).
+[theme]
+base = "dark"
+primaryColor = "#FF9900"
+backgroundColor = "#0B1420"
+secondaryBackgroundColor = "#16212F"
+textColor = "#E3E8EF"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
