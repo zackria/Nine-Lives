@@ -123,6 +123,7 @@ Even when parts of the system fail.
 Nine Lives handles each batch of messages in five steps:
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
 flowchart LR
     A["📨 Messages<br/>messy, repeated,<br/>3 languages"] --> B["🤖 Agent<br/>reads, checks the map,<br/>groups by household"]
     B --> C["📋 Rules<br/>rank by danger,<br/>pick nearest boat"]
@@ -264,7 +265,8 @@ results, never from labels. To repeat it on AWS with Bedrock (about $0.26 per ru
 ## Architecture
 
 ```mermaid
-flowchart LR
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
+flowchart TB
     coord(["Coordinator"])
 
     subgraph local["Coordinator laptop"]
@@ -297,6 +299,11 @@ flowchart LR
     eo -- "conditional put" --> ledger
     dm & desk & gate & eo -. "every attempt" .-> runlog
     gw -. "reads" .-> incidents & ledger & runlog
+
+    classDef store fill:#fef3c7,stroke:#b45309,color:#0f172a
+    classDef svc fill:#dcfce7,stroke:#15803d,color:#0f172a
+    class bedrock,incidents,ledger,runlog store
+    class wf,agent,dm,desk,rules,gate,eo svc
 ```
 
 **Flow:** message batch → extraction → geocode → incident merge → priority rules → unit choice →
@@ -308,6 +315,7 @@ Each layer has its own folder, and dependencies point inward. The domain layer i
 AWS or Strands.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
 flowchart TB
     handlers["handlers/<br/>Lambda entry point and composition root"]
     gateway["gateway/<br/>coordinator side: start, watch, approve"]
@@ -334,6 +342,7 @@ flowchart TB
 ### Data model
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
 erDiagram
     INCIDENTS {
         string incident_key PK "run + incident id"
@@ -377,6 +386,7 @@ erDiagram
 A failure injected after the unit was sent, before the step's checkpoint:
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
 sequenceDiagram
     autonumber
     participant W as Durable workflow
@@ -406,6 +416,7 @@ Every proposal gets its own durable callback up front, so coordinators can appro
 from the Streamlit page or the command line.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#e0f2fe","primaryTextColor":"#0f172a","primaryBorderColor":"#0369a1","secondaryColor":"#fef3c7","tertiaryColor":"#f1f5f9","lineColor":"#64748b","textColor":"#0f172a","noteBkgColor":"#fef3c7","noteTextColor":"#0f172a","noteBorderColor":"#b45309","actorBkg":"#e0f2fe","actorTextColor":"#0f172a","actorBorder":"#0369a1","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f172a","labelBoxBkgColor":"#e0f2fe","labelTextColor":"#0f172a","edgeLabelBackground":"#ffffff","clusterBkg":"#f1f5f9","clusterBorder":"#64748b","attributeBackgroundColorOdd":"#ffffff","attributeBackgroundColorEven":"#f1f5f9"}}}%%
 sequenceDiagram
     autonumber
     participant W as Workflow
