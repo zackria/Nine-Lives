@@ -121,10 +121,10 @@ hackathon prototype, not a deployed dispatch system.
 ## Endpoint or live demo
 
 ```text
-https://github.com/zackria/Nine-Lives/blob/main/docs/video/nine-lives-rescue-90s.mp4
+https://github.com/user-attachments/assets/cf043f4a-ed5c-4df7-b1db-1807b3e91f29
 ```
 
-Demo video (90 seconds), stored in the repository at `docs/video/nine-lives-rescue-90s.mp4`.
+Demo video (90 seconds), hosted on GitHub (a copy is stored in the repository at `docs/video/nine-lives-rescue-90s.mp4`).
 It was recorded from the control room with Streamlit's **⋮ → Record a screencast**, following [DEMO.md](DEMO.md).
 
 We do not publish the control room itself: anyone with the link could start runs (each one calls
