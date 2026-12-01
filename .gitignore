@@ -1,0 +1,12 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+docs/run-*.json
+docs/chaos-*.json
+.env
+.DS_Store
+coverage.xml
+.coverage
+htmlcov/
