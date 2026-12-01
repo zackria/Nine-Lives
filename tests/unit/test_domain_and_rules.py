@@ -55,7 +55,10 @@ def test_distance_km_is_symmetric_and_zero_at_origin():
 
 def test_key_strategies():
     assert SubjectActionKey().key("r", "INC-1", "dispatch") == "r#INC-1#dispatch"
-    assert PerAttemptKey().key("r", "INC-1", "dispatch") != PerAttemptKey().key("r", "INC-1", "dispatch")
+    per_attempt = PerAttemptKey()
+    first = per_attempt.key("r", "INC-1", "dispatch")
+    second = per_attempt.key("r", "INC-1", "dispatch")
+    assert first != second
 
 
 # ------------------------------------------------------------------ priority and units (FR-5, FR-6)

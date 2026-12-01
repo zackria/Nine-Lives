@@ -17,4 +17,4 @@ die()  { printf '\033[31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 account_id() { "${AWS[@]}" sts get-caller-identity --query Account --output text; }
 
 # Strip the cross-region prefix (us./global.) to get the foundation model id.
-base_model_id() { echo "$1" | sed -E 's/^(us|eu|apac|global)\.//'; }
+base_model_id() { local model_id="$1"; echo "$model_id" | sed -E 's/^(us|eu|apac|global)\.//'; }
