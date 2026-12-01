@@ -1,8 +1,12 @@
 FROM --platform=linux/amd64 python:3.13-slim
 WORKDIR /app
 RUN pip install --no-cache-dir --only-binary :all: \
-    aws-durable-execution-sdk-python==3.1.0 boto3==1.44.14 pandas==3.1.1 pydeck==0.9.3 \
-    strands-agents==1.68.0 streamlit==1.67.0
+    aws-durable-execution-sdk-python==3.1.0 \
+    boto3==1.44.14 \
+    pandas==3.1.1 \
+    pydeck==0.9.3 \
+    strands-agents==1.68.0 \
+    streamlit==1.67.0
 COPY .streamlit .streamlit
 COPY src src
 COPY cli cli

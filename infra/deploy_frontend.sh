@@ -56,15 +56,18 @@ if [[ -z "$ALB_ARN" || "$ALB_ARN" == None ]]; then
 fi
 TG_ARN="$("${AWS[@]}" elbv2 describe-target-groups --names $SERVICE --query 'TargetGroups[0].TargetGroupArn' --output text 2>/dev/null || true)"
 if [[ -z "$TG_ARN" || "$TG_ARN" == None ]]; then
+  # NOSONAR: plain HTTP only on the ALB-to-task hop inside the VPC; the task security group admits only the ALB.
   TG_ARN="$("${AWS[@]}" elbv2 create-target-group --name $SERVICE --protocol HTTP --port 8501 --vpc-id $VPC --target-type ip \
     --health-check-path /_stcore/health --query 'TargetGroups[0].TargetGroupArn' --output text)"
   if [[ -n "${CERT_ARN:-}" ]]; then
     "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTPS --port 443 --certificates CertificateArn="$CERT_ARN" \
       --default-actions Type=forward,TargetGroupArn="$TG_ARN" >/dev/null
+    # NOSONAR: port 80 only redirects to HTTPS (a certificate was supplied).
     "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTP --port 80 \
       --default-actions 'Type=redirect,RedirectConfig={Protocol=HTTPS,Port=443,StatusCode=HTTP_301}' >/dev/null
     "${AWS[@]}" ec2 authorize-security-group-ingress --group-id "$ALB_SG" --protocol tcp --port 443 --cidr 0.0.0.0/0 >/dev/null 2>&1 || true
   else
+    # NOSONAR: documented fallback when no ACM certificate/domain exists; the app handles no secrets (see CERT_ARN note above).
     "${AWS[@]}" elbv2 create-listener --load-balancer-arn "$ALB_ARN" --protocol HTTP --port 80 \
       --default-actions Type=forward,TargetGroupArn="$TG_ARN" >/dev/null
   fi
