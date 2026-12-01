@@ -10,3 +10,4 @@ docs/chaos-*.json
 coverage.xml
 .coverage
 htmlcov/
+AWS_WEB_CONSOLE_LINKS.md
