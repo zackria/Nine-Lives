@@ -21,7 +21,9 @@ it turns a flood of duplicated help requests into exactly one rescue boat per ho
   <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=security_rating" alt="Security Rating"></a>
 </p>
 
-<p align="center"><a href="https://sonarcloud.io/project/overview?id=zackria_Nine-Lives">Code quality on SonarCloud</a> · <a href="https://github.com/zackria/Nine-Lives/blob/main/docs/video/nine-lives-rescue-90s.mp4"><b>Watch the 90-second demo video</b></a></p>
+<p align="center"><a href="https://sonarcloud.io/project/overview?id=zackria_Nine-Lives">Code quality on SonarCloud</a></p>
+
+https://github.com/user-attachments/assets/cf043f4a-ed5c-4df7-b1db-1807b3e91f29
 
 <p align="center"><i>AI proposes, the database enforces, a human approves.</i></p>
 
