@@ -16,15 +16,9 @@ it turns a flood of duplicated help requests into exactly one rescue boat per ho
 
 <p align="center">
   <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=alert_status" alt="Quality Gate Status"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=bugs" alt="Bugs"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=vulnerabilities" alt="Vulnerabilities"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=code_smells" alt="Code Smells"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=coverage" alt="Coverage"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=duplicated_lines_density" alt="Duplicated Lines"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=sqale_rating" alt="Maintainability Rating"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=reliability_rating" alt="Reliability Rating"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=security_rating" alt="Security Rating"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=zackria_Nine-Lives"><img src="https://sonarcloud.io/api/project_badges/measure?project=zackria_Nine-Lives&metric=ncloc" alt="Lines of Code"></a>
 </p>
 
 <p align="center"><a href="https://sonarcloud.io/project/overview?id=zackria_Nine-Lives">Code quality on SonarCloud</a> · <a href="https://github.com/zackria/Nine-Lives/blob/main/docs/video/nine-lives-rescue-90s.mp4"><b>Watch the 90-second demo video</b></a></p>
