@@ -573,8 +573,8 @@ model; the integration tests drive the real durable handler through the SDK's lo
 .venv/bin/python -m pytest --cov --cov-report=xml            # coverage.xml for SonarQube
 ```
 
-SonarQube imports `coverage.xml`; regenerate it before each scan, and run `sonar-scanner` from the
-`Nine Lives/` folder so it picks up `sonar-project.properties`.
+SonarQube imports `coverage.xml`; regenerate it before each scan, and run `sonar-scanner` from the repository root so it picks up
+`sonar-project.properties`.
 
 | Measure | Value |
 |---|---|
