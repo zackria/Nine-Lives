@@ -670,3 +670,8 @@ nine-lives/
 ├── DEMO.md                  how to run the demo, step by step
 └── AGENT_VS_AGENTCORE.md    why this design rather than AgentCore
 ```
+
+## Contributors
+
+- [zackria](https://github.com/zackria)
+- [Kiro](https://kiro.dev) — AI pair programmer
